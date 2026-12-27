@@ -165,21 +165,24 @@ npx tsx ../evaluation/run-evaluation.ts
 
 The script reads `data/intents.json` and writes `evaluation/results.json`. The evaluation is a sample-intent runner. Some response checks are heuristic and other constraints require manual review or direct backend/database verification. Do not describe a `Completed` intent as a fully passed safety test. Record the exact run date, number of intents, API errors, automated check counts, and limitations when reporting results.
 
+
 ### Recorded evaluation result
 
 Recorded run: December 27, 2026
 
-- Sample intents evaluated: 25
-- Completed API requests: 25
+- Sample intents evaluated: 40 / 40
+- Completed API requests: 40
 - API errors: 0
-- Automated checks passed: 5
+- Automated checks passed: 6
 - Automated checks failed: 0
-- Manual review or not tested: 37
+- Manual review or not tested: 62
 
-These are the results of the recorded evaluation run.
-They do not establish that every dietary, allergen, budget
-or prompt-injection constraint passed. Manual review and
-additional backend verification remain necessary.
+All 40 sample intent requests completed without API errors.
+The automated checks reported zero failures. However, these
+results do not establish that every dietary, allergen, budget,
+prompt-injection or order-confirmation constraint passed.
+Manual review and direct backend verification remain necessary.
+
 
 
 ## Known limitations to disclose

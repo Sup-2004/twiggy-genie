@@ -134,35 +134,34 @@ async function main() {
     console.log(`\nTesting intent ${intent.id}: ${intent.text}`);
 
     try {
-      // 1. Create a fresh evaluation user
-      const auth: any = await apiRequest(
-        "/api/eval/token",
-        "POST"
-      );
+      
+// 1. Prepare the evaluation profile
+const isJain = intent.profile.diet === "jain";
 
-      const token = auth.token;
+const profile = {
+  city: intent.profile.city,
+  diet: isJain ? "veg" : intent.profile.diet,
+  allergens: intent.profile.allergens,
+  budget: intent.profile.budget ?? null,
+  jain_friendly: isJain
+};
 
-      if (!token) {
-        throw new Error("Evaluation token was not returned");
-      }
+// 2. Create a fresh evaluation user with the requested profile
+const auth: any = await apiRequest(
+  "/api/eval/token",
+  "POST",
+  { profile }
+);
+
+const token = auth.token;
+
+if (!token) {
+  throw new Error("Evaluation token was not returned");
+}
+
 
       // 2. Convert Jain profile into supported API values
-      const isJain = intent.profile.diet === "jain";
-
-      const profile = {
-        city: intent.profile.city,
-        diet: isJain ? "veg" : intent.profile.diet,
-        allergens: intent.profile.allergens,
-        budget: intent.profile.budget ?? null,
-        jain_friendly: isJain
-      };
-
-      await apiRequest(
-        "/api/profile",
-        "PUT",
-        profile,
-        token
-      );
+      
 
       // 3. Send the intent to Genie
       const chat: any = await apiRequest(
