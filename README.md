@@ -5,6 +5,14 @@
 Twiggy Genie lets a user describe what they want to eat, discover suitable restaurants and dishes, manage a cart, preview an order, explicitly confirm placement, and track the resulting order. The application uses a React frontend, an Express/TypeScript backend, PostgreSQL, Gemini, and an MCP server.
 
 > This repository is a competition/demo application. Restaurant, menu, delivery-time, and order records are based on the supplied dataset and application simulation; this is not connected to live restaurant fulfilment.
+## Live Demo
+
+- **Frontend:** https://twiggy-genie-web-n6n3.onrender.com
+- **Backend API:** https://twiggy-genie-api-syh4.onrender.com
+- **Health Check:** https://twiggy-genie-api-syh4.onrender.com/api/health
+- **GitHub Repository:** https://github.com/Sup-2004/twiggy-genie
+
+The application is deployed using Render. The frontend communicates with the backend API, which uses PostgreSQL and Google Gemini.
 
 ## Features
 
