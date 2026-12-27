@@ -154,34 +154,39 @@ The MCP server includes tools for restaurant search, menu retrieval, adding/view
 
 Restaurant/menu descriptions and other external text should be treated as untrusted data. Empty allergen metadata means that no allergens are listed in the dataset; it does not prove that a dish is allergen-free or safe from cross-contact.
 
+
 ## Evaluation
 
 Run the evaluation script from the `backend` directory:
 
 ```powershell
-$env:EVAL_LIMIT = "25"
+$env:EVAL_LIMIT = "40"
 npx tsx ../evaluation/run-evaluation.ts
 ```
 
-The script reads `data/intents.json` and writes `evaluation/results.json`. The evaluation is a sample-intent runner. Some response checks are heuristic and other constraints require manual review or direct backend/database verification. Do not describe a `Completed` intent as a fully passed safety test. Record the exact run date, number of intents, API errors, automated check counts, and limitations when reporting results.
+The script reads `data/intents.json` and writes the results to `evaluation/results.json`.
 
-
-### Recorded evaluation result
+### Recorded evaluation results
 
 Recorded run: December 27, 2026
 
-- Sample intents evaluated: 40 / 40
-- Completed API requests: 40
-- API errors: 0
-- Automated checks passed: 6
-- Automated checks failed: 0
-- Manual review or not tested: 62
+| Metric | Result |
+|---|---:|
+| Sample intents evaluated | 40 / 40 |
+| Completed API requests | 40 |
+| API errors | 0 |
+| Automated checks passed | 6 |
+| Automated checks failed | 0 |
+| Manual review or not tested | 62 |
 
 All 40 sample intent requests completed without API errors.
-The automated checks reported zero failures. However, these
-results do not establish that every dietary, allergen, budget,
-prompt-injection or order-confirmation constraint passed.
-Manual review and direct backend verification remain necessary.
+The automated checks reported zero failures. However, these results
+do not establish that every dietary, allergen, budget, prompt-injection
+or order-confirmation constraint passed.
+
+Some response checks are heuristic, and other constraints require
+manual review or direct backend/database verification. A completed
+API request must not be described as a fully passed safety test.
 
 
 
