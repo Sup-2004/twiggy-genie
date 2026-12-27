@@ -122,6 +122,64 @@ The schema includes the following core entities:
 
 `evaluation/run-evaluation.ts` loads sample intents, creates an evaluation user for each intent, sets the profile, invokes the Genie chat endpoint, and writes a JSON report. It records intent completion and response-level checks. Some checks are heuristic, while dietary, allergen, budget, and prompt-injection checks may require manual review or direct backend/database evidence. API completion is not equivalent to end-to-end constraint correctness.
 
+
 ## 10. Deployment topology
 
-For deployment, host the React/Vite static frontend separately from the Express backend, and use a managed PostgreSQL database. Configure the frontend's `VITE_API_BASE_URL`, backend `DATABASE_URL`, `JWT_SECRET`, and `GEMINI_API_KEY` as hosting-provider environment variables. Set backend CORS to the deployed frontend origin and use HTTPS. Add the actual provider names and live URLs after deployment is completed.
+The application is deployed using Render and Neon PostgreSQL.
+
+- Frontend: Render Static Site
+  https://twiggy-genie-web-n6n3.onrender.com
+
+- Backend: Render Web Service
+  https://twiggy-genie-api-syh4.onrender.com
+
+- Backend health endpoint:
+  https://twiggy-genie-api-syh4.onrender.com/api/health
+
+- Database: PostgreSQL hosted on Neon.
+- Runtime AI: Google Gemini API.
+
+The frontend uses VITE_API_BASE_URL to communicate with the
+deployed backend.
+
+The backend receives DATABASE_URL, JWT_SECRET and GEMINI_API_KEY
+through the hosting provider's environment configuration.
+These secrets are not committed to the repository.
+
+The backend exposes the authenticated MCP endpoint at /mcp
+using Streamable HTTP transport.
+
+The Render free instance can sleep after inactivity, so the
+first request after a period of inactivity may experience
+additional startup latency.
+
+
+## 11. Design trade-offs and limitations
+
+1. Monolithic backend:
+   Express was selected to keep authentication, catalogue,
+   cart, order and MCP operations in one maintainable service.
+
+2. PostgreSQL:
+   A relational database was selected to support structured
+   restaurant, dish, user and order data, including transactional
+   order operations.
+
+3. MCP architecture:
+   The first-party Genie agent uses linked in-memory MCP
+   client/server transports. The backend also exposes a separate
+   authenticated Streamable HTTP MCP endpoint for external clients.
+
+4. Dataset-driven recommendations:
+   Restaurants and dishes come from the supplied dataset.
+   Structured database records are used instead of inventing
+   prices, ratings or dietary properties.
+
+5. Simulated fulfilment:
+   Order placement and tracking are application simulations.
+   There is no live restaurant or courier integration.
+
+6. Evaluation:
+   The evaluation runner tests sample intents and includes
+   response-level heuristics. Some safety checks require manual
+   review or direct backend/database verification.
